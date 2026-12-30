@@ -38,3 +38,7 @@ The same CPU display arrays occur in the CPU switching-frequency group. UI CPU s
 | Filesystem | Heading visible; control values not in these screenshots |
 
 Do not use these labels as universal firmware-independent values. Actual CPU/GPU tables can be compared now; LLCC/DDR/other controls require their own native units, device capability and readback. GameSpace's real source is CustomPerfProfileManager.parseProfile, reading the stock MindSyncManager getter; a standalone getter probe returned no Map. No UI adaptation has yet been demonstrated.
+
+## Saved-profile observation (real device)
+
+The user pressed the disk-arrow button in stock Custom; a new named profile appeared in the selector. Read-only device metadata showed a newly created `gp_user3` (3520 bytes), and `gp_pkg_config` (640 bytes) updated immediately afterward, under `/data/system/cubeusercfg/`. Exact correspondence of serial to display name is not verified. Both files are opaque binary; the display name and sample key `minFreq` were not found as plaintext. CubeServer `S.N0(Bundle,String)` constructs `gp_user` plus serial and calls its native persistence method. The files were not copied, decrypted, or modified. An authorized native export or documented readback remains necessary for saved slider values. This is not evidence of dynamic UI integration.
