@@ -1,0 +1,37 @@
+from pathlib import Path
+import os, subprocess, tempfile, unittest, zipfile
+ROOT=Path(__file__).resolve().parents[1]
+BASH=r'C:\Program Files\Git\bin\bash.exe' if os.name=='nt' else 'bash'
+class Full(unittest.TestCase):
+ def run_snapshot(self, fail=False):
+  with tempfile.TemporaryDirectory(dir=ROOT/'tests') as d:
+   p=Path(d); mod=p/'mod'; mod.mkdir(); sys=p/'sys'; cp=p/'cpuset'
+   with zipfile.ZipFile(ROOT/'dist/REDMAGIC-ZPerf-Diagnostics-v0.10-alpha5-TEST.zip') as z: z.extractall(mod)
+   (mod/'check-action.sh').write_text('echo CHECK_TEST\nexit '+('1' if fail else '0')+'\n',encoding='utf-8',newline='\n')
+   cpu=sys/'devices/system/cpu/cpufreq/policy0';cpu.mkdir(parents=True);(cpu/'scaling_cur_freq').write_text('123456')
+   (cp/'top-app').mkdir(parents=True);(cp/'top-app/cpus').write_text('0-7')
+   for file in (cpu/'scaling_cur_freq',cp/'top-app/cpus'): assert file.exists()
+   bin=p/'bin';bin.mkdir()
+   log=bin/'logcat';log.write_text('#!/bin/sh\nprintf "%s\\n" "E/ZPerf(123): permission denied user=secret-123" "I/CubeServer(777): custom profile" "E/Unrelated(1): password=private"\n',encoding='utf-8',newline='\n')
+   log.chmod(0o755)
+   script='export PATH="$1:$PATH"; sh "$2" "$3" "$4" "$3"'
+   args=[x.relative_to(ROOT).as_posix() for x in (bin,mod/'full-diagnostics.sh',sys,cp)]
+   return subprocess.run([BASH,'-c',script,'test',*args],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',errors='replace')
+ def test_snapshot(self):
+  r=self.run_snapshot();self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('cpu.policy0.scaling_cur_freq=123456',r.stdout);self.assertIn('cpuset.top-app.cpus=0-7',r.stdout);self.assertIn('PROFILE_VALUES_UNAVAILABLE',r.stdout);self.assertIn('E ZPerf access_denied count=1',r.stdout);self.assertNotIn('secret-123',r.stdout);self.assertNotIn('password',r.stdout)
+ def test_failed_base(self):
+  r=self.run_snapshot(True);self.assertNotEqual(r.returncode,0);self.assertIn('BASE_VALIDATION_FAILED',r.stdout);self.assertNotIn('cpu.policy0',r.stdout)
+ def test_real_probe_action(self):
+  with tempfile.TemporaryDirectory(dir=ROOT/'tests') as d:
+   p=Path(d); mod=p/'mod'; mod.mkdir(); sys=p/'sys';sys.mkdir();bin=p/'bin';bin.mkdir()
+   with zipfile.ZipFile(ROOT/'dist/REDMAGIC-ZPerf-Diagnostics-v0.10-alpha5-TEST.zip') as z:z.extractall(mod)
+   (mod/'customize.sh').unlink()
+   for name,body in [('getprop','echo unknown'),('pm','exit 1'),('logcat','exit 1')]:
+    f=bin/name;f.write_text('#!/bin/sh\n'+body+'\n',encoding='utf-8',newline='\n');f.chmod(0o755)
+   args=[x.relative_to(ROOT).as_posix() for x in (bin,mod/'action.sh',sys)]
+   r=subprocess.run([BASH,'-c','export PATH="$1:$PATH"; sh "$2" "$3" "$3" "$3"','test',*args],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',errors='replace')
+   self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('INSTALLER_HOOK_REMOVED',r.stdout);self.assertIn('SNAPSHOT_COMPLETE',r.stdout)
+ def test_zip_webui_and_no_boot_changes(self):
+  with zipfile.ZipFile(ROOT/'dist/REDMAGIC-ZPerf-Diagnostics-v0.10-alpha5-TEST.zip') as z:
+   self.assertIsNone(z.testzip());self.assertNotIn('service.sh',z.namelist());self.assertNotIn('system.prop',z.namelist());self.assertIn('webroot/app.js',z.namelist());self.assertIn(b'redmagic_zperf_diagnostics_test',z.read('webroot/app.js'));self.assertIn(b'webroot/app.js',z.read('integrity.sha256'))
+if __name__=='__main__':unittest.main(verbosity=2)
