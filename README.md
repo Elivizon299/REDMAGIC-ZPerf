@@ -87,3 +87,8 @@ node tests/test_webui.js
 ## 0.10-alpha9 (background diagnostics)
 
 Alpha7 on-device test: a WebUI report was available in a floating window but not when leaving WebUI for a full-screen game. Alpha9 uses a distinct one-shot detached shell session (nohup + setsid), bounded by 12-second delay + 45-second capture timeout, private local storage for the previous and current reports, atomic result handoff, refresh on return and an explicit clear button. No boot or network activity in the diagnostic probe; no settings, profiles or clock writes. Real Android background-lifecycle verification still required. Registry remains 57 exact pairs; no native UI integration claim.
+
+
+## 0.10-alpha10 (unified integration diagnostic)
+
+Отдельный [диагностический тест](diagnostics/alpha10/README.md): Start/Action объединяет реальные таблицы, readback 15 групп, стабильность привязки и охлаждение. 11/11 сценариев интеграции + 9/9 прежних тестов диапазонов. Проверки нативного UI, применения и восстановления пока BLOCKED/NOT_RUN. Основной модуль не менялся; релиз не готов.

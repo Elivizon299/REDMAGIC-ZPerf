@@ -1,0 +1,6 @@
+id=redmagic_zperf_diagnostics_test
+name=REDMAGIC ZPerf Diagnostics
+version=0.10-alpha10-integration
+versionCode=8
+author=Valera
+description=Unified read-only integration audit; native mapping and physical apply remain unverified.

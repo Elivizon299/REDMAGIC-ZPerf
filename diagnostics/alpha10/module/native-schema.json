@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "policy": "native-device-defaults; no hardcoded clocks or direct writes",
+  "groups": {
+    "gp_group_cpu_freq": [
+      "minFreq",
+      "maxFreq"
+    ],
+    "gp_group_cpu_freq_pl": [
+      "cpuFreqPl"
+    ],
+    "gp_group_cpu_highspeed_load": [
+      "schedutilHispeedLoad"
+    ],
+    "gp_group_cpu_highspeed_freq": [
+      "schedutilHispeedFreq"
+    ],
+    "gp_group_cpu_cpus": [
+      "minNumCores",
+      "maxNumCores"
+    ],
+    "gp_group_gpu": [
+      "gpuMinFreq",
+      "gpuMaxFreq",
+      "gpuIdleTime"
+    ],
+    "gp_group_sched_migrate": [
+      "schedUpMigrate",
+      "schedDownMigrate",
+      "schedGroupUpMigrate",
+      "schedGroupDownMigrate"
+    ],
+    "gp_group_sched_uclamp": [
+      "schedCpuUclamp"
+    ],
+    "gp_group_sched_cpuset": [
+      "cpuSetTopAppCpus",
+      "cpuSetFgCpus",
+      "cpuSetSysBgCpus",
+      "cpuSetBgCpus"
+    ],
+    "gp_group_sched_related": [
+      "schedBoost",
+      "schedMinTaskUtilForBoost",
+      "schedMinTaskUtilForColocation",
+      "schedManyWakeupThreshold"
+    ],
+    "gp_group_io_llcc": [
+      "busDcvsLLCCBwmonMinFreq",
+      "busDcvsLLCCBwmonGoldMinFreq",
+      "busDcvsLLCCBwmonPrimeMinFreq",
+      "busDcvsLLCCBwmonIoPercent",
+      "busDcvsLLCCBwmonGoldIoPercent",
+      "busDcvsLLCCBwmonPrimeIoPercent",
+      "busDcvsDDRBwmonMinFreq",
+      "busDcvsDDRBwmonIoPercent"
+    ],
+    "gp_group_io_ipm": [
+      "busDcvsI3IpmCeil",
+      "busDcvsLLCCIpmCeil",
+      "busDcvsDDRIpmCeil"
+    ],
+    "gp_group_io_cache_bus_min_freq": [
+      "busDcvsLLCMemLatCMinFreq",
+      "busDcvsDDRMemLatMinFreq"
+    ],
+    "gp_io_fs": [
+      "blockSdaReadAheadKb",
+      "storageClkScalingDisable"
+    ],
+    "gp_group_scaling_governor": [
+      "cpu_governor"
+    ]
+  },
+  "selector_correction": "not-enabled-in-this-candidate",
+  "physical_slider_validation": "pending"
+}
