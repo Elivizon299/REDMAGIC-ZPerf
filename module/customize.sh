@@ -24,3 +24,8 @@ else
 fi
 set_perm "$MODPATH/compatibility.sh" 0 0 0644 || abort "Helper permission failed"
 set_perm "$MODPATH/compatibility.tsv" 0 0 0644 || abort "Registry permission failed"
+
+set_perm "$MODPATH/frequency-table.sh" 0 0 0755 || abort "Frequency collector permission failed"
+set_perm "$MODPATH/service.sh" 0 0 0755 || abort "Service permission failed"
+
+set_perm "$MODPATH/action.sh" 0 0 0755 || abort "Action permission failed"
