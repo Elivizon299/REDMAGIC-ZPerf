@@ -5,7 +5,7 @@
 
 ## Исправления
 
-- Исправлена ошибка обработки конфигурации `PACK=false` в сборке владельца.
+- Исправлена ошибка обработки конфигурации `PACK=false` во вспомогательном компоненте `zperf_helper.dex` в сборке владельца.
 - Устранена несовместимость прежнего способа запуска вспомогательного компонента с SELinux Enforcing.
 - Исправлена область видимости изменений в ходе локального эксперимента.
 - Устранено расхождение отображаемых верхних ступеней CPU/GPU с аппаратной таблицей на NX809J.
@@ -26,15 +26,16 @@ REDMAGIC 11 Pro, SM8850, KernelSU Next, SELinux Enforcing.
 ### Архив
 
 - Имя: `REDMAGIC-ZPerf-v1.0.0.zip`
-- Размер: 17 243 байта (по отчёту владельца).
-- SHA-256: ожидает независимого подтверждения.
+- Размер: 17 243 байта, 14 файлов (подтверждено чтением архива по SSH).
+- SHA-256: `f920e783f8117f78a76b308c4ae02b26bd23b5644c15a0cffc7d62957cfa70ce` (совпадает с отчётом владельца).
+- Внутренние метаданные: `0.10-alpha9`, `versionCode=18`; имя ZIP указывает v1.0.0, но версия модуля ещё не согласована.
 - Живые тесты RM10, RM12, Magisk и APatch: не выполнены.
 
 ### Что остаётся до подтверждения релиза
 
-- Независимый аудит исходников и итогового архива.
+- Независимый аудит исходников и итогового архива; согласование версии в module.prop и обновление контрольной суммы после любых изменений.
 - Проверка того, что выбранные значения отражаются в фактических ограничениях в Custom, без обхода штатной термозащиты.
 - Проверка охлаждения, восстановления исходного профиля и штатного управления после выхода из игры.
 - Отдельные проверки совместимости на каждой заявляемой модели и прошивке.
 
-**English summary:** Reported fixes include configuration processing, compatibility with SELinux Enforcing, and updated displayed CPU/GPU upper steps on REDMAGIC 11 Pro. Broader compatibility and independent verification of the final ZIP are pending. No public release or update feed has been activated.
+**English summary:** Reported fixes include configuration processing, compatibility with SELinux Enforcing, and updated displayed CPU/GPU upper steps on REDMAGIC 11 Pro. Broader compatibility and independent code audit are pending; the archive checksum is independently confirmed, but internal metadata still reports alpha9. No public release or update feed has been activated.
