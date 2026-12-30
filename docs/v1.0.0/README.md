@@ -10,9 +10,9 @@ REDMAGIC ZPerf — экспериментальный проект для уст
 - **Root:** KernelSU Next; в отчёте владельца SELinux оставался в режиме Enforcing.
 - **Назначение:** согласование отображаемых пределов CPU/GPU с аппаратными возможностями конкретного устройства. По отчёту владельца, экспериментальная сборка не перезаписывает оригинальную таблицу и не изменяет напрямую управление thermal, вентилятором или помпой. Косвенное влияние режима на охлаждение пока не исключено.
 
-## Установка и статус допуска
+## Установка и удаление
 
-Локальный ZIP v1.0.0 существует по отчёту владельца, но его исходники, SHA-256 и восстановление штатного состояния независимо не проверены. Публичная установка не рекомендована до завершения этих проверок. Полная инструкция развёртывания не входит в этот черновик.
+Локальный ZIP подтверждён чтением размера и SHA-256. Его исходники, штатное восстановление и охлаждение независимо не проверены; публичная установка не рекомендована до завершения этих проверок. Для удаления уже установленного экспериментального модуля отключите или удалите его в KernelSU Next и перезагрузите телефон, когда это безопасно для текущих задач.
 
 ## Проверка результата
 
@@ -25,7 +25,7 @@ REDMAGIC ZPerf — экспериментальный проект для уст
 ## Что изменилось
 
 - Аппаратные ступени CPU и GPU определяются динамически, а не по фиксированному списку одной модели.
-- В экспериментальной сборке владельца исправлена обработка формата конфигурации и область видимости изменений.
+- В экспериментальной сборке владельца исправлена ошибка упаковки во вспомогательном компоненте `zperf_helper.dex`, совместимость запуска с SELinux Enforcing и область видимости изменений.
 - Офлайн-инструменты проекта позволяют анализировать открытые XML-экспорты профилей, проверять топологию CPU и сравнивать сохранённые значения с аппаратными показаниями.
 - Сохранение штатного интерфейса Game Space является целью проекта. Полная независимая проверка применения каждого ползунка ещё не завершена.
 
@@ -61,8 +61,8 @@ REDMAGIC ZPerf — экспериментальный проект для уст
 
 ## Статус релиза
 
-Владелец сообщил о локальном архиве `REDMAGIC-ZPerf-v1.0.0.zip` размером 17 243 байта. Архив и его SHA-256 ещё не проверены независимо. Публикация, активное автоматическое обновление и распространение архива не выполнены этим проектным черновиком.
+Локальный архив `REDMAGIC-ZPerf-v1.0.0.zip` проверен чтением через SSH: 17 243 байта, 14 файлов, SHA-256 `f920e783f8117f78a76b308c4ae02b26bd23b5644c15a0cffc7d62957cfa70ce`. Внутри `module.prop` по-прежнему указан `version=0.10-alpha9`, `versionCode=18`. Это расхождение имени и метаданных нужно устранить перед выпуском; изменение архива потребует нового SHA-256. Проверка контрольной суммы подтверждает идентичность файла, но не безопасность кода. Публикация, активное автоматическое обновление и распространение архива не выполнены этим проектным черновиком.
 
 ### English summary
 
-Experimental REDMAGIC Game Space compatibility project. The owner reports hardware validation on REDMAGIC 11 Pro (SM8850, KernelSU Next, SELinux Enforcing). REDMAGIC 10/12, Magisk and APatch remain unverified. Displayed hardware maxima are not a guarantee of sustained or safe operating frequencies. The separately built v1.0.0 ZIP is not independently audited; the repository's offline tools have a separate test record.
+Experimental REDMAGIC Game Space compatibility project. The owner reports hardware validation on REDMAGIC 11 Pro (SM8850, KernelSU Next, SELinux Enforcing). REDMAGIC 10/12, Magisk and APatch remain unverified. Displayed hardware maxima are not a guarantee of sustained or safe operating frequencies. The separately built ZIP checksum is independently confirmed, but its code is not audited and its internal version is still alpha9; the repository's offline tools have a separate test record.
