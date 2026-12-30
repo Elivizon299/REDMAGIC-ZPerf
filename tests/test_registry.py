@@ -69,7 +69,7 @@ MODPATH="$1"
    self.assertIn('gpu.max_pwrlevel=unavailable',proc.stdout)
    self.assertEqual(before,{str(p):p.read_bytes() for p in fake.rglob('*') if p.is_file()})
  def test_zip(self):
-  z=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha4-OFFLINE.zip'
+  z=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha5-OFFLINE.zip'
   with zipfile.ZipFile(z) as f:
    self.assertIsNone(f.testzip());self.assertNotIn('system.prop',f.namelist()); self.assertEqual(len(f.read('compatibility.tsv').splitlines()),55)
 if __name__=='__main__':unittest.main(verbosity=2)
