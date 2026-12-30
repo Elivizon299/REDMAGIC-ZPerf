@@ -7,15 +7,25 @@ PROC="${3:-/proc}"
 PROFILE_DIR="${4:-/data/system/cubeusercfg}"
 export LC_ALL=C
 printf '%s\n' '=== ZPerf full diagnostic / v3 ==='
-# Must not run auxiliary code if package verification fails.
-check="$MODDIR/action.sh"
-[ ! -f "$MODDIR/check-action.sh" ] || check="$MODDIR/check-action.sh"
-base=$(sh "$check" "$ROOT" 2>&1)
-rc=$?
-printf '%s\n' "$base"
-if [ "$rc" -ne 0 ]; then
-  printf '%s\n' '[ERROR] BASE_VALIDATION_FAILED: snapshot skipped'
-  exit "$rc"
+# Diagnostics have their own read-only entry; Action is never executed here.
+# Require an integrity manifest that covers both the snapshot and its collector.
+if [ ! -r "$MODDIR/integrity.sha256" ] || ! awk '
+  {sub(/^\*/, "", $2)}
+  $2=="full-diagnostics.sh" {a++}
+  $2=="frequency-table.sh" {b++}
+  END {exit !(a==1 && b==1)}' "$MODDIR/integrity.sha256" || \
+  ! (cd "$MODDIR" && sha256sum -c integrity.sha256 >/dev/null 2>&1); then
+  printf '%s\n' '[ERROR] BASE_VALIDATION_FAILED: missing or invalid integrity manifest; snapshot skipped'
+  exit 1
+fi
+printf '%s\n' '[PASS] PACKAGE_INTEGRITY'
+if ! sh -n "$MODDIR/frequency-table.sh"; then
+  printf '%s\n' '[ERROR] BASE_VALIDATION_FAILED: invalid frequency collector; snapshot skipped'
+  exit 1
+fi
+if ! sh "$MODDIR/frequency-table.sh" "$ROOT"; then
+  printf '%s\n' '[ERROR] BASE_VALIDATION_FAILED: frequency collector failed; snapshot skipped'
+  exit 1
 fi
 # Sample the stock mode and an opaque fingerprint of the saved binding, not profile identity.
 read_mode() {
