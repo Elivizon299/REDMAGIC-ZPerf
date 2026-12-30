@@ -7,3 +7,15 @@ Date: 2026-12-30, REDMAGICOS11.5.9_GB. The device owner explicitly authorized sw
 - Returned to original `profile_1` (visually confirmed) and Rise 2. All 18 Rise baseline values matched restoration. Battery temperature reported 15→22°C. No changes to thermal settings or cooling.
 
 Conclusion: actual applied values are detectable while the game is foreground, but the native profile name is not exposed to the external diagnostic getter. No automatic native profile table correction demonstrated.
+
+## Isolated edits and reapplication
+
+Owner authorized temporary edits in profile_1. All changes made through the stock UI. Original profiles' SHA-256 were recorded locally and all three matched exactly after each restoration; no raw profile contents were copied or decoded. Initial temperature 24°C, final 32°C (battery sensor); final Rise 2 and original profile_1 selected.
+
+| Test | Stored UI change | Measured effect | Restoration |
+|---|---|---|---|
+| Big CPU upper bound | 1996 → 1555 MHz | gp_user3 only hash changed; profile kept 1996; actual policy0 max remained 3628800 kHz. Saved PASS, effect not demonstrated. | All 3 file hashes exact |
+| Big WALT hispeed load | 90 → 95 | policy0 walt/hispeed_load became 95; all other observed effective fields unchanged. Selecting profile alone left 95 despite UI selection confirmed; Rise→Custom re-entry with profile selected yielded 90. | All 3 file hashes exact; WALT 90 restored |
+| GPU upper limit | 1100 → 967 MHz | gp_user3 only hash changed, max_pwrlevel remained 0 and max_gpuclk 1200000000 Hz even after Rise→Custom. Saved PASS, effect not demonstrated. | All 3 file hashes exact |
+
+Thus metadata changes, displayed profile selection, and applied hardware levels are separate evidence classes. Do not interpret a changed binding file as an active profile ID; reapplication may be required on this build. Remaining controls are not individually hardware-validated by this session. No publication until native UI integration actually works.
