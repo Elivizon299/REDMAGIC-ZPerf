@@ -6,7 +6,7 @@ CPUSET="${2:-/dev/cpuset}"
 PROC="${3:-/proc}"
 PROFILE_DIR="${4:-/data/system/cubeusercfg}"
 export LC_ALL=C
-printf '%s\n' '=== ZPerf full diagnostic / v2 ==='
+printf '%s\n' '=== ZPerf full diagnostic / v3 ==='
 # Must not run auxiliary code if package verification fails.
 check="$MODDIR/action.sh"
 [ ! -f "$MODDIR/check-action.sh" ] || check="$MODDIR/check-action.sh"
@@ -17,6 +17,23 @@ if [ "$rc" -ne 0 ]; then
   printf '%s\n' '[ERROR] BASE_VALIDATION_FAILED: snapshot skipped'
   exit "$rc"
 fi
+# Sample the stock mode and an opaque fingerprint of the saved binding, not profile identity.
+read_mode() {
+  local v
+  v=$(settings get global performance_mode_value 2>/dev/null) || v=''
+  case "$v" in 0|1|2|3|4|5) printf '%s' "$v";; *) printf 'unavailable';; esac
+}
+hash_file() {
+  local p="$1" h
+  [ -f "$p" ] && [ ! -L "$p" ] || { printf 'unavailable'; return; }
+  h=$(sha256sum "$p" 2>/dev/null | awk 'NR==1 {print $1}') || h=''
+  case "$h" in *[!0-9a-f]*|'') h=unavailable;; esac
+  [ "${#h}" -eq 64 ] || h=unavailable
+  printf '%s' "$h"
+}
+mode_a=$(read_mode)
+bind_a=$(hash_file "$PROFILE_DIR/gp_pkg_config")
+printf 'mode.before=%s\nprofile_binding.before=%s\n' "$mode_a" "$bind_a"
 printf '\n%s\n' '=== Effective device state (not saved profile) ==='
 emit() {
   local key="$1" f="$2" v
@@ -91,7 +108,7 @@ for d in "$ROOT"/class/devfreq/*ufshc; do
   for key in available_frequencies min_freq max_freq cur_freq; do emit "storage.$n.$key" "$d/$key"; done
 done
 printf '\n%s\n' '=== Saved native Custom profile ==='
-# File metadata only. Never read, copy or decrypt protected profile files.
+# File size and one-way fingerprint only. Never export contents or decrypt files.
 count=0
 if [ -d "$PROFILE_DIR" ]; then
   for p in "$PROFILE_DIR"/gp_user*; do
@@ -102,6 +119,7 @@ if [ -d "$PROFILE_DIR" ]; then
     size=$(stat -c %s "$p" 2>/dev/null) || size=unavailable
     case "$size" in ''|*[!0-9]*) size=unavailable;; esac
     printf 'stored_profile.id=%s bytes=%s\n' "$id" "$size"
+    printf 'stored_profile.%s.sha256=%s\n' "$id" "$(hash_file "$p")"
     count=$((count+1))
   done
   printf 'stored_profile.count_visible=%s\n' "$count"
@@ -129,4 +147,11 @@ if command -v logcat >/dev/null 2>&1; then
       } END {for(k in counts){print "SUMMARY " k " count=" counts[k];n++}if(!n)print "NO_MATCHING_EVENTS (not proof of no errors)"}'
   else printf '%s\n' '[WARN] LOGCAT_UNAVAILABLE'; fi
 else printf '%s\n' '[WARN] LOGCAT_UNAVAILABLE'; fi
+mode_b=$(read_mode)
+bind_b=$(hash_file "$PROFILE_DIR/gp_pkg_config")
+printf 'mode.after=%s\nprofile_binding.after=%s\n' "$mode_b" "$bind_b"
+if [ "$mode_a" = unavailable ] || [ "$mode_b" = unavailable ]; then echo 'sample.mode_binding=unknown'
+elif [ "$mode_a" != "$mode_b" ] || [ "$bind_a" != "$bind_b" ]; then echo 'sample.mode_binding=changed_during_capture'
+elif [ "$bind_a" = unavailable ]; then echo 'sample.mode_binding=mode_only'
+else echo 'sample.mode_binding=unchanged_during_capture'; fi
 printf '\n%s\n' 'SNAPSHOT_COMPLETE: read-only; no profile or clock writes'
