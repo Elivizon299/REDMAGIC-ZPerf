@@ -7,7 +7,7 @@ class Action(unittest.TestCase):
   row=json.loads((ROOT/'profiles/compatibility.json').read_text())['pairs'][0]
   with tempfile.TemporaryDirectory(dir=ROOT/'tests') as d:
    fixture=Path(d);mod=fixture/'module';mod.mkdir();sys=fixture/'sys';sys.mkdir()
-   with zipfile.ZipFile(ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha5-OFFLINE.zip') as z:z.extractall(mod)
+   with zipfile.ZipFile(ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha6-OFFLINE.zip') as z:z.extractall(mod)
    (mod/'customize.sh').unlink()
    if not unknown or stale:(mod/'system.prop').write_text('ro.vendor.feature.zte_feature_zperf_cube_gpsetting_enabled=true\n')
    if tamper:(mod/'frequency-table.sh').write_text('echo tampered\n')
