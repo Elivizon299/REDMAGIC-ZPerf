@@ -4,9 +4,9 @@
 
 ## v1.0.0
 
-[Запись о выпуске v1.0.0 на GitHub](https://github.com/Elivizon299/REDMAGIC-ZPerf/releases/tag/v1.0.0) опубликована владельцем проекта.
+[Запись о выпуске v1.0.0 на GitHub](https://github.com/Elivizon299/REDMAGIC-ZPerf/releases/tag/v1.0.0) опубликована.
 
-По отчёту владельца, на REDMAGIC 11 Pro (NX809J / SM8850) с KernelSU Next и SELinux Enforcing штатный интерфейс показывает обновлённые максимальные ступени CPU/GPU.
+В ходе аппаратной проверки проекта на REDMAGIC 11 Pro (NX809J / SM8850) с KernelSU Next и SELinux Enforcing штатный интерфейс показывает обновлённые максимальные ступени CPU/GPU.
 
 | Параметр | Отображается | Аппаратная верхняя ступень |
 |---|---:|---:|
@@ -14,13 +14,13 @@
 | CPU Prime | 4396 МГц | 4396,8 МГц |
 | GPU | 1200 МГц | 1200 МГц |
 
-Отображаемые пределы не гарантируют фактическую частоту под нагрузкой. По отчёту владельца, модуль не изменяет напрямую thermal, вентилятор и помпу; косвенное влияние режима на охлаждение и полный откат пока не проверены независимо.
+Отображаемые пределы не гарантируют фактическую частоту под нагрузкой. Сборка не предусматривает прямого изменения thermal, вентилятора или помпы; косвенное влияние режима на охлаждение и полный откат пока не проверены независимо.
 
 ### Совместимость
 
 | Устройство / среда | Статус |
 |---|---|
-| REDMAGIC 11 Pro / SM8850, KernelSU Next, SELinux Enforcing | Аппаратная проверка владельцем |
+| REDMAGIC 11 Pro / SM8850, KernelSU Next, SELinux Enforcing | Аппаратная проверка проекта |
 | REDMAGIC 10 / 10 Pro | Живые тесты не проведены |
 | REDMAGIC 12 / 12 Pro | Живые тесты не проведены |
 | Magisk / APatch | Не проверено |
@@ -29,7 +29,7 @@
 
 ### Контрольная сумма
 
-Локальный архив владельца `REDMAGIC-ZPerf-v1.0.0.zip`: 17 257 байт, 14 записей, `version=1.0.0`, `versionCode=100`.
+Локальный архив `REDMAGIC-ZPerf-v1.0.0.zip`: 17 257 байт, 14 записей, `version=1.0.0`, `versionCode=100`.
 
 SHA-256: `e680015b11cec5747959618ab9bb9d8d4f570ede08730b388bf07ee3b0c252d2`
 
@@ -54,6 +54,24 @@ SHA-256: `e680015b11cec5747959618ab9bb9d8d4f570ede08730b388bf07ee3b0c252d2`
 
 Если после изменения режима возникают перегрев, проблемы с охлаждением или нестабильность, прекратите эксперимент. Отключите или удалите модуль штатными средствами менеджера root и проверьте восстановление системы. Не отключайте термозащиту.
 
+## Установка и удаление
+
+Перед установкой необходима независимая проверка совместимости и безопасности конкретной сборки.
+
+Для удаления уже установленного модуля:
+
+1. Откройте KernelSU Next → Модули.
+2. Отключите или удалите REDMAGIC ZPerf.
+3. Перезагрузите устройство и проверьте восстановление штатных режимов и охлаждения.
+
 ## Лицензия
 
 [MIT](LICENSE) для оригинальных материалов проекта. Лицензия не распространяется на сторонние проприетарные компоненты. Проект не связан с REDMAGIC/Nubia.
+
+## English Summary
+
+- REDMAGIC Game Space compatibility research and CPU/GPU diagnostics.
+- RM11 Pro (SM8850, KernelSU Next, SELinux Enforcing): project hardware-tested for displayed frequency steps.
+- RM10 / RM12, Magisk and APatch: hardware compatibility not confirmed.
+- No direct thermal, fan or pump modification is reported; independent cooling and rollback validation remain open.
+- [Releases](https://github.com/Elivizon299/REDMAGIC-ZPerf/releases).
