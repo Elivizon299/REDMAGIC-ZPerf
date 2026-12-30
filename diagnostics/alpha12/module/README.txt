@@ -1,0 +1,3 @@
+ZPerf alpha11 — unified read-only test. One Start or Action: collect native hardware, effective profile readback, cooling and group coverage. Stock config hash equality and OEM provider metadata are checked without reading protected data contents into output. Native UI table/getter/apply and physical cooling response remain unverified. Never writes settings, clocks or cooling. Existing test module only; do not replace stock mode or install without user approval. customize.sh can be removed by KernelSU.
+
+Alpha12: WebUI «Таблица CPU/GPU (JSON)» или hardware-profile.sh. Целочисленные ступени драйвера, точные MHz, отдельные hardware/effective limits. JSON не является конфигурацией CubeServer. Не применяет частоты или охлаждение.

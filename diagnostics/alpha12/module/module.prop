@@ -1,0 +1,6 @@
+id=redmagic_zperf_diagnostics_test
+name=REDMAGIC ZPerf Diagnostics
+version=0.10-alpha12-hardware-profile
+versionCode=10
+author=Valera
+description=Exact hardware capability profile export; native integration unverified; no clock, profile or cooling writes.
