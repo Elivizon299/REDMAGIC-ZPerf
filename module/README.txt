@@ -1,4 +1,4 @@
-REDMAGIC ZPerf Universal 0.10-alpha3 — OFFLINE CANDIDATE, NOT HARDWARE VERIFIED.
+REDMAGIC ZPerf Universal 0.10-alpha4 вЂ” OFFLINE CANDIDATE, NOT HARDWARE VERIFIED.
 Exact build and active GameAssist / CubeServer match is used for native flag activation.
 Unknown pairs install inactive rather than fail. No RRO or selector correction, no
 direct profile/sysfs/thermal/clock writes. Parameters remain native to the device.
@@ -17,3 +17,5 @@ The collected table is a slider input model; stock GameAssist UI is not modified
 Action button runs readable PASS/WARN/ERROR validation for package hashes, syntax,
 active component compatibility, native flag and live CPU/GPU frequency tables.
 Action only reports. It never changes settings, selects mode, restarts or writes sysfs.
+
+Installed integrity manifest excludes customize.sh: KernelSU removes the install hook. Runtime files remain mandatory; full ZIP checksum covers all files.
