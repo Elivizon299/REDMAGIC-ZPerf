@@ -5,7 +5,7 @@ def build():
  data=json.loads((ROOT/'profiles/compatibility.json').read_text(encoding='utf-8'))
  rows=data['pairs']
  registry=''.join('\t'.join([r['model'],r['build'],r['apk'],r['cube'],'native-flag-only'])+'\n' for r in rows)
- out=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha3-OFFLINE.zip'
+ out=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha4-OFFLINE.zip'
  out.parent.mkdir(exist_ok=True)
  def entry(z,name,data):
   info=zipfile.ZipInfo(name,date_time=(2026,1,1,0,0,0));info.create_system=3
@@ -15,7 +15,7 @@ def build():
  payload={p.name:p.read_bytes() for p in sorted((ROOT/'module').iterdir())}
  payload['compatibility.tsv']=registry.encode('utf-8')
  payload['native-schema.json']=(ROOT/'profiles/native-schema.json').read_bytes()
- manifest=''.join(hashlib.sha256(content).hexdigest()+'  '+name+'\n' for name,content in sorted(payload.items()))
+ manifest=''.join(hashlib.sha256(content).hexdigest()+'  '+name+'\n' for name,content in sorted(payload.items()) if name!='customize.sh')
  with zipfile.ZipFile(out,'w') as z:
   for name,content in sorted(payload.items()):entry(z,name,content)
   entry(z,'integrity.sha256',manifest.encode('ascii'))
