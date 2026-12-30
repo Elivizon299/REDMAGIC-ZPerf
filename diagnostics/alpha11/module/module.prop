@@ -1,0 +1,6 @@
+id=redmagic_zperf_diagnostics_test
+name=REDMAGIC ZPerf Diagnostics
+version=0.10-alpha11-native-gate
+versionCode=9
+author=Valera
+description=Unified read-only native preflight and integration audit; no OEM updates or hardware writes.
