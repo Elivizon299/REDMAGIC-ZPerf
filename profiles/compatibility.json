@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "evidence": "static-only; 56 audited pairs, 55 complete build identifiers; excludes incomplete row",
+  "pairs": [
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.16MR1_EA",
+      "apk": "bba0e5aa7ef513d331eab525741129d63e5b28fb24ea218f27ca0d56e1f93d0e",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "CAT-NX809J-EA-11.0.16MR1_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.16MR1_GB",
+      "apk": "bba0e5aa7ef513d331eab525741129d63e5b28fb24ea218f27ca0d56e1f93d0e",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "CAT-NX809J-GB-11.0.16MR1_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.16MR3_GB",
+      "apk": "019d804473b5a720152e9519d68d7bf3b3addda970e119d877fbd958795da4b2",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "CAT-NX809J-GB-11.0.16MR3_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.10_EA",
+      "apk": "31eadca6bdeed7ab87e34b7ad02eb168cd7466c3145dce367579802fad0334be",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.10_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.11_EA",
+      "apk": "de9183403812f4379651ef70fd23506537642eef7230ac732780923dcf5ec040",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.11_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.11MR2_EA",
+      "apk": "02997a053fc67f38677af8f1a99664086da26e8eaeeb00c6679125a5f94b153e",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.11MR2_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.11MR_EA",
+      "apk": "02997a053fc67f38677af8f1a99664086da26e8eaeeb00c6679125a5f94b153e",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.11MR_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.12MR1_EA",
+      "apk": "20af6d1738a24d9c969a71c0be4a6216a4c92a9c204acf6aa6e2d50c1c6ba6da",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.12MR1_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.12MR2_EA",
+      "apk": "20af6d1738a24d9c969a71c0be4a6216a4c92a9c204acf6aa6e2d50c1c6ba6da",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.12MR2_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.13_EA",
+      "apk": "7a0c0899d101d26a6cf68ee5ac9e83c5d32b143a24b264fd86a4e4c5fb5eb407",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.13_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.14_EA",
+      "apk": "22138ecd0ba9b0f4ee83f440f8f3a470ec15ae40ad9d9f1ea901fb2366b1f454",
+      "cube": "8f579dc2b15bd965704fb9590d5d598581f5d039a4495a6a22fbb36c9da44c9e",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.14_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.14MR1_EA",
+      "apk": "22138ecd0ba9b0f4ee83f440f8f3a470ec15ae40ad9d9f1ea901fb2366b1f454",
+      "cube": "8f579dc2b15bd965704fb9590d5d598581f5d039a4495a6a22fbb36c9da44c9e",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.14MR1_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.14MR2_EA",
+      "apk": "22138ecd0ba9b0f4ee83f440f8f3a470ec15ae40ad9d9f1ea901fb2366b1f454",
+      "cube": "8f579dc2b15bd965704fb9590d5d598581f5d039a4495a6a22fbb36c9da44c9e",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.14MR2_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.14MR3_EA",
+      "apk": "22138ecd0ba9b0f4ee83f440f8f3a470ec15ae40ad9d9f1ea901fb2366b1f454",
+      "cube": "8f579dc2b15bd965704fb9590d5d598581f5d039a4495a6a22fbb36c9da44c9e",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.14MR3_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.14MR4_EA",
+      "apk": "22138ecd0ba9b0f4ee83f440f8f3a470ec15ae40ad9d9f1ea901fb2366b1f454",
+      "cube": "8f579dc2b15bd965704fb9590d5d598581f5d039a4495a6a22fbb36c9da44c9e",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.14MR4_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.15_EA",
+      "apk": "89b2b3de69d2495dccecef417119c47a1030e568609ba8eafb97cd835f646377",
+      "cube": "9c6aba66d5aaaeacb27013f085c274ab1abd6f2ec601b77733bd508773674d58",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.15_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.15MR_EA",
+      "apk": "89b2b3de69d2495dccecef417119c47a1030e568609ba8eafb97cd835f646377",
+      "cube": "9c6aba66d5aaaeacb27013f085c274ab1abd6f2ec601b77733bd508773674d58",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.15MR_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.16_EA",
+      "apk": "bba0e5aa7ef513d331eab525741129d63e5b28fb24ea218f27ca0d56e1f93d0e",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.16_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.16MR2_EA",
+      "apk": "bba0e5aa7ef513d331eab525741129d63e5b28fb24ea218f27ca0d56e1f93d0e",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.16MR2_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.16MR3_EA",
+      "apk": "019d804473b5a720152e9519d68d7bf3b3addda970e119d877fbd958795da4b2",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.16MR3_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.17_EA",
+      "apk": "fc46261b50140cf9d6f2682894662b5c300c5b62de1d6e2187c773fd466ee500",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.17_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.18_EA",
+      "apk": "80d5bb4340e87aa640cc61092af3a39351dc9609eefb97e27460052c3858f13f",
+      "cube": "cad4ba7029a2654a82aedfd9d2f728e2cf8e947f0b01fdf388c8bdf041064f35",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.18_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.18MR1_EA",
+      "apk": "80d5bb4340e87aa640cc61092af3a39351dc9609eefb97e27460052c3858f13f",
+      "cube": "cad4ba7029a2654a82aedfd9d2f728e2cf8e947f0b01fdf388c8bdf041064f35",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.18MR1_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.9_EA",
+      "apk": "58a84f0038f177f799044fd7ad188b626bc22cd0a66cdf34984275f7be484cfd",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.9_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.9MR1_EA",
+      "apk": "58a84f0038f177f799044fd7ad188b626bc22cd0a66cdf34984275f7be484cfd",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.9MR1_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.9MR_EA",
+      "apk": "58a84f0038f177f799044fd7ad188b626bc22cd0a66cdf34984275f7be484cfd",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.9MR_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.10_GB",
+      "apk": "31eadca6bdeed7ab87e34b7ad02eb168cd7466c3145dce367579802fad0334be",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.10_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.11_GB",
+      "apk": "de9183403812f4379651ef70fd23506537642eef7230ac732780923dcf5ec040",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.11_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.11MR2_GB",
+      "apk": "02997a053fc67f38677af8f1a99664086da26e8eaeeb00c6679125a5f94b153e",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.11MR2_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.11MR_GB",
+      "apk": "02997a053fc67f38677af8f1a99664086da26e8eaeeb00c6679125a5f94b153e",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.11MR_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.12MR1_GB",
+      "apk": "20af6d1738a24d9c969a71c0be4a6216a4c92a9c204acf6aa6e2d50c1c6ba6da",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.12MR1_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.12MR2_GB",
+      "apk": "20af6d1738a24d9c969a71c0be4a6216a4c92a9c204acf6aa6e2d50c1c6ba6da",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.12MR2_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.13_GB",
+      "apk": "7a0c0899d101d26a6cf68ee5ac9e83c5d32b143a24b264fd86a4e4c5fb5eb407",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.13_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.14_GB",
+      "apk": "22138ecd0ba9b0f4ee83f440f8f3a470ec15ae40ad9d9f1ea901fb2366b1f454",
+      "cube": "8f579dc2b15bd965704fb9590d5d598581f5d039a4495a6a22fbb36c9da44c9e",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.14_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.14MR1_GB",
+      "apk": "22138ecd0ba9b0f4ee83f440f8f3a470ec15ae40ad9d9f1ea901fb2366b1f454",
+      "cube": "8f579dc2b15bd965704fb9590d5d598581f5d039a4495a6a22fbb36c9da44c9e",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.14MR1_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.14MR2_GB",
+      "apk": "22138ecd0ba9b0f4ee83f440f8f3a470ec15ae40ad9d9f1ea901fb2366b1f454",
+      "cube": "8f579dc2b15bd965704fb9590d5d598581f5d039a4495a6a22fbb36c9da44c9e",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.14MR2_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.14MR3_GB",
+      "apk": "22138ecd0ba9b0f4ee83f440f8f3a470ec15ae40ad9d9f1ea901fb2366b1f454",
+      "cube": "8f579dc2b15bd965704fb9590d5d598581f5d039a4495a6a22fbb36c9da44c9e",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.14MR3_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.15_GB",
+      "apk": "89b2b3de69d2495dccecef417119c47a1030e568609ba8eafb97cd835f646377",
+      "cube": "9c6aba66d5aaaeacb27013f085c274ab1abd6f2ec601b77733bd508773674d58",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.15_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.15MR_GB",
+      "apk": "89b2b3de69d2495dccecef417119c47a1030e568609ba8eafb97cd835f646377",
+      "cube": "9c6aba66d5aaaeacb27013f085c274ab1abd6f2ec601b77733bd508773674d58",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.15MR_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.16_GB",
+      "apk": "bba0e5aa7ef513d331eab525741129d63e5b28fb24ea218f27ca0d56e1f93d0e",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.16_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.16MR2_GB",
+      "apk": "bba0e5aa7ef513d331eab525741129d63e5b28fb24ea218f27ca0d56e1f93d0e",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.16MR2_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.17_GB",
+      "apk": "fc46261b50140cf9d6f2682894662b5c300c5b62de1d6e2187c773fd466ee500",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.17_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.18MR1_GB",
+      "apk": "fc46261b50140cf9d6f2682894662b5c300c5b62de1d6e2187c773fd466ee500",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.18MR1_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.19_GB",
+      "apk": "97273412daf32c07390706c18a0cf1e48554e445b436ebc51aec58065f6441ea",
+      "cube": "cad4ba7029a2654a82aedfd9d2f728e2cf8e947f0b01fdf388c8bdf041064f35",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.19_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.19MR1_GB",
+      "apk": "97273412daf32c07390706c18a0cf1e48554e445b436ebc51aec58065f6441ea",
+      "cube": "cad4ba7029a2654a82aedfd9d2f728e2cf8e947f0b01fdf388c8bdf041064f35",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.19MR1_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.20_GB",
+      "apk": "a584dac6fe8655ef47f21485b83ed9c5b32a38f7b4af029e5360d63a1a1130bb",
+      "cube": "cad4ba7029a2654a82aedfd9d2f728e2cf8e947f0b01fdf388c8bdf041064f35",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.20_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.8_GB",
+      "apk": "1c1084fbe85f7198facc8fa834af480d29b7e92fa9bb9f41a3d8f82dc32b5c23",
+      "cube": "4d9f89957e7ba3353352fa6c2cebd0ec641067794c72a91343962a4bd607ca1f",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.8_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.9MR1_GB",
+      "apk": "58a84f0038f177f799044fd7ad188b626bc22cd0a66cdf34984275f7be484cfd",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.9MR1_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.9MR_GB",
+      "apk": "58a84f0038f177f799044fd7ad188b626bc22cd0a66cdf34984275f7be484cfd",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.9MR_GB"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.19_EA",
+      "apk": "97273412daf32c07390706c18a0cf1e48554e445b436ebc51aec58065f6441ea",
+      "cube": "cad4ba7029a2654a82aedfd9d2f728e2cf8e947f0b01fdf388c8bdf041064f35",
+      "selector": "explicit-4-5",
+      "source": "J-EU-11.0.19"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.18_GB",
+      "apk": "fc46261b50140cf9d6f2682894662b5c300c5b62de1d6e2187c773fd466ee500",
+      "cube": "96b0a37f730cab4b2e635a88aa0f6b79fcdc8e3cc750eee2f894727083fb5bf3",
+      "selector": "explicit-4-5",
+      "source": "J-GB-11.0.18-local"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.19MR2_GB",
+      "apk": "97273412daf32c07390706c18a0cf1e48554e445b436ebc51aec58065f6441ea",
+      "cube": "cad4ba7029a2654a82aedfd9d2f728e2cf8e947f0b01fdf388c8bdf041064f35",
+      "selector": "explicit-4-5",
+      "source": "J-GB-11.0.19MR2"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.5.5MR1_EA",
+      "apk": "26d1ad2943edfa621b66c70b97e936ba0cfdb9f12e7b6f82c0d52a45bbf7963d",
+      "cube": "58653d379b197f3eda43d5d30b45d557db9193732fdc9ea65ace9ad385959928",
+      "selector": "unconfirmed",
+      "source": "S-EU-11.0.05MR1"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.5.5MR1_GB",
+      "apk": "26d1ad2943edfa621b66c70b97e936ba0cfdb9f12e7b6f82c0d52a45bbf7963d",
+      "cube": "58653d379b197f3eda43d5d30b45d557db9193732fdc9ea65ace9ad385959928",
+      "selector": "unconfirmed",
+      "source": "S-GB-11.0.05MR1"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.5.9_GB",
+      "apk": "1576d052eac233e32ccf071cd1370dad1ce8f05e3cf0c91b0130d70d5b58b49a",
+      "cube": "c4813cc38dc0e590cf9658644ada02c94a6b4d77633f96af9794e9a6e26cb697",
+      "selector": "unconfirmed",
+      "source": "J-GB-11.5.9-live-saved"
+    }
+  ],
+  "partial": [
+    "DELTA-NX809J-GB-11.0.9_GB"
+  ],
+  "nx809s_note": "Official 11S CDN archives label NX809S, but their internal metadata identifies NX809J; no independent NX809S hardware acceptance."
+}
