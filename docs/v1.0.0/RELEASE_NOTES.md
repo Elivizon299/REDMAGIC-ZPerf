@@ -26,16 +26,16 @@ REDMAGIC 11 Pro, SM8850, KernelSU Next, SELinux Enforcing.
 ### Архив
 
 - Имя: `REDMAGIC-ZPerf-v1.0.0.zip`
-- Размер: 17 243 байта, 14 файлов (подтверждено чтением архива по SSH).
-- SHA-256: `f920e783f8117f78a76b308c4ae02b26bd23b5644c15a0cffc7d62957cfa70ce` (совпадает с отчётом владельца).
-- Внутренние метаданные: `0.10-alpha9`, `versionCode=18`; имя ZIP указывает v1.0.0, но версия модуля ещё не согласована.
+- Размер: 17 257 байта, 14 файлов (подтверждено чтением архива по SSH).
+- SHA-256: `e680015b11cec5747959618ab9bb9d8d4f570ede08730b388bf07ee3b0c252d2` (совпадает с отчётом владельца).
+- Внутренние метаданные: `version=1.0.0`, `versionCode=100`; проверка CRC всех записей: PASS.
 - Живые тесты RM10, RM12, Magisk и APatch: не выполнены.
 
 ### Что остаётся до подтверждения релиза
 
-- Независимый аудит исходников и итогового архива; согласование версии в module.prop и обновление контрольной суммы после любых изменений.
+- Независимый аудит исходников и итогового архива; обновление контрольной суммы после любых дальнейших изменений.
 - Проверка того, что выбранные значения отражаются в фактических ограничениях в Custom, без обхода штатной термозащиты.
 - Проверка охлаждения, восстановления исходного профиля и штатного управления после выхода из игры.
 - Отдельные проверки совместимости на каждой заявляемой модели и прошивке.
 
-**English summary:** Reported fixes include configuration processing, compatibility with SELinux Enforcing, and updated displayed CPU/GPU upper steps on REDMAGIC 11 Pro. Broader compatibility and independent code audit are pending; the archive checksum is independently confirmed, but internal metadata still reports alpha9. No public release or update feed has been activated.
+**English summary:** Reported fixes include configuration processing, compatibility with SELinux Enforcing, and updated displayed CPU/GPU upper steps on REDMAGIC 11 Pro. Broader compatibility and independent code audit are pending; the archive checksum, CRC and internal version 1.0.0 are independently confirmed. No public release or update feed has been activated.
