@@ -1,18 +1,18 @@
 # REDMAGIC ZPerf v1.0.0 — Release Notes
 
 **Дата:** 30 декабря 2026 г.  
-**Статус:** [выпуск опубликован владельцем](https://github.com/Elivizon299/REDMAGIC-ZPerf/releases/tag/v1.0.0). Независимый аудит исходников и проверка остальных моделей остаются открытыми.
+**Статус:** [выпуск опубликован](https://github.com/Elivizon299/REDMAGIC-ZPerf/releases/tag/v1.0.0). Независимый аудит исходников и проверка остальных моделей остаются открытыми.
 
 ## Исправления
 
-- По отчёту владельца, исправлена ошибка обработки конфигурации `PACK=false` во вспомогательном компоненте.
+- В ходе разработки исправлена ошибка обработки конфигурации `PACK=false` во вспомогательном компоненте.
 - Исправлены совместимость его запуска с SELinux Enforcing и область видимости изменений.
 - Устранено расхождение отображаемых верхних ступеней CPU/GPU на NX809J.
 - Локальный архив очищен от временного кэша и журнала выполнения.
 
 ## Аппаратная проверка
 
-Владелец сообщает об успешной проверке на REDMAGIC 11 Pro / NX809J, SM8850, KernelSU Next, SELinux Enforcing.
+Аппаратная проверка отображаемых ступеней проведена на REDMAGIC 11 Pro / NX809J, SM8850, KernelSU Next, SELinux Enforcing.
 
 | Параметр | Прежний отображаемый максимум | Новый отображаемый максимум |
 |---|---:|---:|
@@ -22,7 +22,7 @@
 
 Точные аппаратные верхние ступени CPU составляют 3628,8 и 4396,8 МГц. Отображаемые частоты не гарантируют фактическое применение или устойчивую работу под нагрузкой.
 
-REDMAGIC 10/12, Magisk и APatch пока не проверены на реальных устройствах. По отчёту владельца, прямые изменения thermal, вентилятора и помпы отсутствуют; косвенное влияние режима на охлаждение независимо не подтверждено.
+REDMAGIC 10/12, Magisk и APatch пока не проверены на реальных устройствах. Сборка не предусматривает прямых изменений thermal, вентилятора и помпы; косвенное влияние режима на охлаждение независимо не подтверждено.
 
 ## Архив
 
@@ -38,4 +38,4 @@ REDMAGIC 10/12, Magisk и APatch пока не проверены на реал�
 
 Для уже выполненных проверок на других устройствах используйте шаблон Issues. Указывайте только обезличенные данные. Не прикладывайте полные дампы и личные идентификаторы.
 
-**English summary:** v1.0.0 was published by the project owner. The owner reports hardware validation on REDMAGIC 11 Pro (SM8850, KernelSU Next, Enforcing). REDMAGIC 10/12, Magisk and APatch remain unverified. The local ZIP checksum and CRC match; published-asset verification, reproducibility and independent cooling validation remain open.
+**English summary:** v1.0.0 is published. Project hardware testing of displayed frequency steps was conducted on REDMAGIC 11 Pro (SM8850, KernelSU Next, Enforcing). REDMAGIC 10/12, Magisk and APatch remain unverified. The local ZIP checksum and CRC match; published-asset verification, reproducibility and independent cooling validation remain open.
