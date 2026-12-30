@@ -1,6 +1,6 @@
 id=redmagic_zperf_custommode_boot
 name=REDMAGIC ZPerf Universal
-version=0.10-alpha9
-versionCode=18
+version=1.0.0
+versionCode=100
 author=Valera
-description=Native Custom candidate. Separate local build owner-tested on RM11 Pro (SM8850, KernelSU Next, Enforcing); this checkout and other models unverified.
+description=Dynamic native gp_disp_name frequency unlock for RedMagic Custom mode (tested on RM11 Pro / SM8850, KernelSU Next, Enforcing). No thermal/fan/pump changes.

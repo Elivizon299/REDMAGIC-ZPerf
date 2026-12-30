@@ -1,58 +1,88 @@
 #!/system/bin/sh
-# KernelSU/Magisk Action: verification only; no settings/clock/thermal writes.
 MODDIR="${0%/*}"
-errors=0; warnings=0
-ok(){ printf '[PASS] %s\n' "$*"; }
-warn(){ printf '[WARN] %s\n' "$*"; warnings=$((warnings+1)); }
-err(){ printf '[ERROR] %s\n' "$*"; errors=$((errors+1)); }
-printf '%s\n' '=== REDMAGIC ZPerf — диагностика ==='
-if [ -e "$MODDIR/disable" ] || [ -e "$MODDIR/remove" ]; then warn 'MODULE_DISABLED: модуль выключен или ожидает удаления'; else ok 'MODULE_ENABLED'; fi
-for name in sha256sum awk sort sed timeout sh; do
- command -v "$name" >/dev/null 2>&1 || err "MISSING_TOOL: $name"
+LOG="$MODDIR/zperf.log"
+CACHE_DIR="$MODDIR/cache"
+DEX="$MODDIR/bin/zperf_helper.dex"
+
+until [ "$(getprop sys.boot_completed)" = "1" ]; do
+    sleep 2
 done
-if [ -r "$MODDIR/integrity.sha256" ]; then
- if (cd "$MODDIR" && sha256sum -c integrity.sha256); then ok 'PACKAGE_INTEGRITY'; else err 'PACKAGE_INTEGRITY: изменён или отсутствует файл'; fi
-else err 'MISSING_MANIFEST: integrity.sha256'; fi
-for name in compatibility.sh frequency-table.sh service.sh diagnostics.sh full-diagnostics.sh capture-job.sh action.sh; do
- if [ -r "$MODDIR/$name" ] && sh -n "$MODDIR/$name"; then ok "SCRIPT_SYNTAX: $name"; else err "SCRIPT_SYNTAX: $name"; fi
+sleep 3
+
+exec > "$LOG" 2>&1
+echo "[$(date)] ZPerf service start"
+
+ORIG_CFG=""
+for p in /data/system/cube/*/gp_disp_name /data/system/cube/gp_disp_name; do
+    [ -f "$p" ] && ORIG_CFG="$p" && break
 done
-# customize.sh is an installer hook removed by KernelSU/other managers.
-if [ -f "$MODDIR/customize.sh" ]; then
-  if sh -n "$MODDIR/customize.sh"; then ok 'INSTALLER_SYNTAX_OPTIONAL'; else err 'INSTALLER_SYNTAX_OPTIONAL'; fi
-else
-  ok 'INSTALLER_HOOK_REMOVED: normal after installation'
+[ -z "$ORIG_CFG" ] && { echo "ERROR: gp_disp_name not found"; exit 0; }
+
+mkdir -p "$CACHE_DIR"
+READY_CFG="$CACHE_DIR/gp_disp_name_ready"
+HASH_FILE="$CACHE_DIR/orig.sha256"
+CUR_HASH=$(sha256sum "$ORIG_CFG" | awk '{print $1}')
+OLD_HASH=$(cat "$HASH_FILE" 2>/dev/null)
+
+if [ ! -s "$READY_CFG" ] || [ "$CUR_HASH" != "$OLD_HASH" ]; then
+    GOLD_MAX=""; PRI_MAX=""; IDX=0
+    for pol in /sys/devices/system/cpu/cpufreq/policy*; do
+        [ -f "$pol/scaling_available_frequencies" ] || continue
+        MAX_KHZ=$(tr ' ' '\n' < "$pol/scaling_available_frequencies" | grep -E '^[0-9]+$' | sort -n | tail -n 1)
+        MAX_MHZ=$((MAX_KHZ / 1000))
+        [ "$IDX" -eq 0 ] && GOLD_MAX="$MAX_MHZ"
+        [ "$IDX" -eq 1 ] && PRI_MAX="$MAX_MHZ"
+        IDX=$((IDX + 1))
+    done
+    GPU_MAX=""
+    if [ -f /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies ]; then
+        GPU_HZ=$(tr ' ' '\n' < /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies | grep -E '^[0-9]+$' | sort -n | tail -n 1)
+        GPU_MAX=$((GPU_HZ / 1000000))
+    fi
+    echo "Detected HW: Gold=${GOLD_MAX}MHz, Prime=${PRI_MAX}MHz, GPU=${GPU_MAX}MHz"
+
+    cp "$DEX" /data/local/tmp/zperf_helper.dex
+    chmod 644 /data/local/tmp/zperf_helper.dex
+    ORIG_XML="/data/local/tmp/zperf_orig.xml"
+    PATCHED_XML="/data/local/tmp/zperf_patched.xml"
+
+    su -M -g 1000 1000 -c "CLASSPATH=/data/local/tmp/zperf_helper.dex:/system/framework/framework.jar app_process /data/local/tmp ZPerfHelper unpack $ORIG_CFG" > "$ORIG_XML"
+    [ ! -s "$ORIG_XML" ] && { echo "ERROR: unpack failed"; exit 0; }
+
+    cp "$ORIG_XML" "$PATCHED_XML"
+    if [ -n "$GOLD_MAX" ] && ! grep -q ",${GOLD_MAX})" "$PATCHED_XML"; then
+        sed -i -E "s/(cpu_freq_gold\([0-9,]+)\)/\1,${GOLD_MAX})/g; s/(hispeed_freq_gold\([0-9,]+)\)/\1,${GOLD_MAX})/g" "$PATCHED_XML"
+    fi
+    if [ -n "$PRI_MAX" ] && ! grep -q ",${PRI_MAX})" "$PATCHED_XML"; then
+        sed -i -E "s/(cpu_freq_pri\([0-9,]+)\)/\1,${PRI_MAX})/g; s/(hispeed_freq_pri\([0-9,]+)\)/\1,${PRI_MAX})/g" "$PATCHED_XML"
+    fi
+    if [ -n "$GPU_MAX" ] && ! grep -q ",${GPU_MAX})" "$PATCHED_XML"; then
+        sed -i -E "s/(gpu_freq\([0-9,]+)\)/\1,${GPU_MAX})/g" "$PATCHED_XML"
+    fi
+
+    chmod 644 "$PATCHED_XML"
+    chcon u:object_r:shell_data_file:s0 "$PATCHED_XML"
+    TMP_PACK="/data/system/cubeusercfg/zperf_tmp_pack"
+    rm -f "$TMP_PACK"
+
+    su -M -g 1000 1000 -c "CLASSPATH=/data/local/tmp/zperf_helper.dex:/system/framework/framework.jar app_process /data/local/tmp ZPerfHelper pack $PATCHED_XML $TMP_PACK"
+
+    if [ -s "$TMP_PACK" ]; then
+        cp "$TMP_PACK" "$READY_CFG"
+        echo "$CUR_HASH" > "$HASH_FILE"
+        echo "Built $READY_CFG successfully!"
+    else
+        echo "ERROR: pack failed"
+    fi
+    rm -f "$TMP_PACK" "$ORIG_XML" "$PATCHED_XML" /data/local/tmp/zperf_helper.dex
 fi
-# Do not source or run code if integrity or syntax has failed.
-if [ "$errors" -eq 0 ]; then
- . "$MODDIR/compatibility.sh"
- model=$(getprop ro.product.model); build=$(getprop ro.build.display.id)
- printf 'MODEL=%s\nBUILD=%s\n' "$model" "$build"
- ga=unavailable; cube=unavailable
- apk=$(active_apk) && ga=$(digest "$apk") || ga=unavailable
- cube=$(digest /system_ext/framework/cubeserver.jar) || cube=unavailable
- if [ "$ga" = unavailable ]; then warn 'ACTIVE_APK_UNREADABLE: GameAssist или split APK'; fi
- if [ "$cube" = unavailable ]; then warn 'CUBESERVER_UNREADABLE'; fi
- result=$(lookup_profile "$model" "$build" "$ga" "$cube" "$MODDIR/compatibility.tsv") || result=inactive
- if [ "$result" = native-flag-only ]; then
-   ok 'COMPATIBILITY: точная изученная пара'
-   if [ -r "$MODDIR/system.prop" ] && grep -qx 'ro.vendor.feature.zte_feature_zperf_cube_gpsetting_enabled=true' "$MODDIR/system.prop"; then
-     ok 'FLAG_CONFIGURATION'
-     if [ "$(getprop ro.vendor.feature.zte_feature_zperf_cube_gpsetting_enabled)" = true ]; then ok 'NATIVE_FLAG_ACTIVE'; else warn 'NATIVE_FLAG_NOT_ACTIVE: проверь после штатного Soft restart'; fi
-   else err 'FLAG_CONFIGURATION_MISSING: активированная конфигурация не найдена'; fi
- else
-   warn 'COMPATIBILITY_UNKNOWN: коррекция и штатный флаг не подтверждены'
-   if [ -e "$MODDIR/system.prop" ]; then err 'STALE_FLAG_CONFIGURATION: версия изменилась, перед обновлением отключи модуль'; fi
- fi
- if table=$(sh "$MODDIR/frequency-table.sh" "${1:-/sys}"); then
-   printf '%s\n' "$table"
-   printf '%s\n' "$table" | awk -F '\t' '$1=="cpu"&&$11=="available"{n++}END{exit n?0:1}' && ok 'CPU_TABLE_AVAILABLE' || warn 'CPU_TABLE_UNAVAILABLE: использовать штатные значения'
-   missing=$(printf '%s\n' "$table" | awk -F '\t' '$1=="cpu"&&$11!="available"{n++}END{print n+0}')
-   [ "$missing" -eq 0 ] || warn "CPU_POLICY_FALLBACK: $missing"
-   printf '%s\n' "$table" | awk -F '\t' '$1=="gpu"&&$11=="available"{n++}END{exit n?0:1}' && ok 'GPU_TABLE_AVAILABLE' || warn 'GPU_TABLE_UNAVAILABLE: использовать штатные значения'
- else err 'FREQUENCY_COLLECTOR_FAILED'; fi
-else
- warn 'Проверка устройства пропущена из-за ошибок целостности или синтаксиса'
+
+if [ -s "$READY_CFG" ]; then
+    chown system:system "$READY_CFG"
+    chmod 644 "$READY_CFG"
+    chcon u:object_r:system_data_file:s0 "$READY_CFG"
+    if ! mount | grep -q "$ORIG_CFG"; then
+        su -M -c "mount --bind $READY_CFG $ORIG_CFG"
+        echo "Mounted $READY_CFG -> $ORIG_CFG"
+    fi
 fi
-printf '%s\n' '[INFO] Нативное меню и физическое действие всех ползунков требуют аппаратной проверки.'
-printf 'RESULT: ERRORS=%s WARNINGS=%s\n' "$errors" "$warnings"
-[ "$errors" -eq 0 ]
