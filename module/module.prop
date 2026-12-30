@@ -3,4 +3,4 @@ name=REDMAGIC ZPerf Universal
 version=0.10-alpha9
 versionCode=18
 author=Valera
-description=Adaptive native Custom and device frequency table candidate; no selector writes, RRO, sysfs or thermal changes. Hardware validation pending.
+description=Native Custom candidate. Separate local build owner-tested on RM11 Pro (SM8850, KernelSU Next, Enforcing); this checkout and other models unverified.
