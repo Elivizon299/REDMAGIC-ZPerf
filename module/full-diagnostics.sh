@@ -1,0 +1,89 @@
+#!/system/bin/sh
+# Snapshot only. No settings writes, no log clearing, no network.
+MODDIR=${0%/*}
+ROOT="${1:-/sys}"
+CPUSET="${2:-/dev/cpuset}"
+PROC="${3:-/proc}"
+export LC_ALL=C
+printf '%s\n' '=== ZPerf full diagnostic / v1 ==='
+# Must not run auxiliary code if package verification fails.
+check="$MODDIR/action.sh"
+[ ! -f "$MODDIR/check-action.sh" ] || check="$MODDIR/check-action.sh"
+base=$(sh "$check" "$ROOT" 2>&1)
+rc=$?
+printf '%s\n' "$base"
+if [ "$rc" -ne 0 ]; then
+  printf '%s\n' '[ERROR] BASE_VALIDATION_FAILED: snapshot skipped'
+  exit "$rc"
+fi
+printf '\n%s\n' '=== Effective device state (not saved profile) ==='
+emit() {
+  local key="$1" f="$2" v
+  if [ -r "$f" ]; then
+    v=$(head -c 256 "$f" 2>/dev/null) || v=''
+    # Only numeric values, CPU masks, known governor names, never arbitrary file text.
+    case "$v" in
+      performance|powersave|schedutil|userspace|ondemand|conservative|simple_ondemand|msm-adreno-tz|bw_hwmon|mem_latency) ;;
+      ''|*[!0-9_,.\ -]*) v=unavailable;;
+    esac
+    printf '%s=%s\n' "$key" "$v"
+  else
+    printf '%s=unavailable\n' "$key"
+  fi
+}
+for d in "$ROOT"/devices/system/cpu/cpufreq/policy*; do
+  [ -d "$d" ] || continue
+  p=${d##*/}
+  case "$p" in policy*[!0-9]) continue;; esac
+  for n in affected_cpus related_cpus scaling_cur_freq scaling_min_freq scaling_max_freq scaling_governor cpuinfo_min_freq cpuinfo_max_freq; do
+    emit "cpu.$p.$n" "$d/$n"
+  done
+  for n in hispeed_freq hispeed_load up_rate_limit_us down_rate_limit_us; do
+    emit "cpu.$p.schedutil.$n" "$d/schedutil/$n"
+  done
+done
+g="$ROOT/class/kgsl/kgsl-3d0"
+for n in gpuclk min_pwrlevel max_pwrlevel idle_timer; do emit "gpu.$n" "$g/$n"; done
+for n in cur_freq min_freq max_freq governor; do emit "gpu.devfreq.$n" "$g/devfreq/$n"; done
+for group in top-app foreground background system-background; do
+  emit "cpuset.$group.cpus" "$CPUSET/$group/cpus"
+done
+emit cpu.online "$ROOT/devices/system/cpu/online"
+printf '\\n%s\\n' '=== Scheduler and storage readback (where exposed) ==='
+for n in sched_boost sched_upmigrate sched_downmigrate sched_group_upmigrate sched_group_downmigrate sched_min_task_util_for_boost sched_min_task_util_for_colocation sched_many_wakeup_threshold sched_util_clamp_min sched_util_clamp_max; do
+  emit "scheduler.$n" "$PROC/sys/kernel/$n"
+done
+emit storage.sda.read_ahead_kb "$ROOT/block/sda/queue/read_ahead_kb"
+for d in "$ROOT"/class/devfreq/*; do
+  [ -d "$d" ] || continue
+  n=${d##*/}
+  case "$n" in
+    *llcc*|*LLCC*|*memlat*|*bwmon*|*ddr*|*DDR*)
+      case "$n" in *[!A-Za-z0-9_.:-]*) continue;; esac
+      for key in available_frequencies cur_freq min_freq max_freq; do emit "bus.$n.$key" "$d/$key"; done;;
+  esac
+done
+printf '\n%s\n' '=== Saved native Custom profile ==='
+printf '%s\n' '[WARN] PROFILE_VALUES_UNAVAILABLE: native getter has not been validated for this caller; effective limits above are not the saved slider values.'
+printf '\n%s\n' '=== Service logs (last 150 entries, exact tags only; messages omitted for privacy) ==='
+# Exact tag whitelist, no app/user identifiers or arbitrary log message contents.
+# Reduced event classification is intentionally not a raw Android-wide log.
+if command -v logcat >/dev/null 2>&1; then
+  logs=$(timeout 5 logcat -d -t 150 -v brief 'CubeServer:V' 'ZPerf:V' 'ZPerfCubeService:V' 'MindSync:V' 'MindSyncService:V' 'GameSpace:W' 'GameAssist:W' '*:S' 2>/dev/null)
+  logrc=$?
+  if [ "$logrc" -eq 0 ]; then
+    printf '%s\n' "$logs" | awk '
+      /^[VDIWEF]\/(CubeServer|ZPerf|ZPerfCubeService|MindSync|MindSyncService|GameSpace|GameAssist)[[:space:](]/ {
+        level=substr($0,1,1); tag=substr($0,3); sub(/[[:space:](].*$/,"",tag);
+        msg=tolower($0); event="event";
+        if(msg~/permission denied|securityexception|access denied/)event="access_denied";
+        else if(msg~/exception|fatal|failed|failure|error/)event="error";
+        else if(msg~/profile|custom/)event="profile";
+        else if(msg~/freq|clock/)event="frequency";
+        else if(msg~/thermal|temperature/)event="thermal";
+        counts[level " " tag " " event]++;
+        printf "EVENT %03d %s %s %s\\n", ++seq, level, tag, event;
+      } END {for(k in counts){print "SUMMARY " k " count=" counts[k];n++}if(!n)print "NO_MATCHING_EVENTS (not proof of no errors)"}'
+  else printf '%s\n' '[WARN] LOGCAT_UNAVAILABLE'; fi
+else printf '%s\n' '[WARN] LOGCAT_UNAVAILABLE'; fi
+printf '\n%s\n' 'SNAPSHOT_COMPLETE: read-only; no profile or clock writes'
