@@ -13,7 +13,7 @@ done
 if [ -r "$MODDIR/integrity.sha256" ]; then
  if (cd "$MODDIR" && sha256sum -c integrity.sha256); then ok 'PACKAGE_INTEGRITY'; else err 'PACKAGE_INTEGRITY: изменён или отсутствует файл'; fi
 else err 'MISSING_MANIFEST: integrity.sha256'; fi
-for name in compatibility.sh frequency-table.sh service.sh diagnostics.sh full-diagnostics.sh action.sh; do
+for name in compatibility.sh frequency-table.sh service.sh diagnostics.sh full-diagnostics.sh capture-job.sh action.sh; do
  if [ -r "$MODDIR/$name" ] && sh -n "$MODDIR/$name"; then ok "SCRIPT_SYNTAX: $name"; else err "SCRIPT_SYNTAX: $name"; fi
 done
 # customize.sh is an installer hook removed by KernelSU/other managers.

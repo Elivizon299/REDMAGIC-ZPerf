@@ -1,18 +1,17 @@
 'use strict';
-const start=document.getElementById('start'),delay=document.getElementById('delay'),compare=document.getElementById('compare'),copy=document.getElementById('copy'),report=document.getElementById('report'),status=document.getElementById('status');
-let running=false,seq=0,previous=null,last=null;
-function runDiagnostic(delayed){
+const start=document.getElementById('start'),delay=document.getElementById('delay'),compare=document.getElementById('compare'),copy=document.getElementById('copy'),report=document.getElementById('report'),status=document.getElementById('status'),refreshButton=document.getElementById('refresh'),clearButton=document.getElementById('clear');
+let running=false,busy=false,seq=0,previous=null,last=null,pollTimer=null;
+function bridge(action){
  return new Promise((resolve,reject)=>{
-  if(typeof ksu==='undefined'||typeof ksu.exec!=='function'){reject(new Error('WebUI KernelSU недоступен. Используйте «Действие».'));return;}
+  if(typeof ksu==='undefined'||typeof ksu.exec!=='function'){reject(new Error('KernelSU WebUI unavailable'));return;}
   const id='redmagic_zperf_custommode_boot';
   let detected=id;
   try{const info=JSON.parse(ksu.moduleInfo());detected=info.id||String(info.moduleDir||'').split('/').pop();}catch(_){}
-  if(detected!==id){reject(new Error('Не удалось определить модуль; используйте «Действие».'));return;}
-  const dir='/data/adb/modules/'+id,name='zperfDiag_'+Date.now()+'_'+(++seq);
-  const timer=setTimeout(()=>{delete window[name];reject(new Error('Тайм-аут диагностики'));},80000);
-  window[name]=(errno,stdout,stderr)=>{clearTimeout(timer);delete window[name];resolve({errno,stdout,stderr});};
-  const command='cd '+dir+' && sha256sum -c integrity.sha256 >/dev/null && '+(delayed?'sleep 12 && ':'')+'timeout 45 sh '+dir+'/full-diagnostics.sh';
-  try{ksu.exec(command,'{}',name);}catch(e){clearTimeout(timer);delete window[name];reject(e);}
+  if(detected!==id||! /^(start (0|12)|status|current|previous|error|clear)$/.test(action)){reject(new Error('Invalid module or action'));return;}
+  const dir='/data/adb/modules/'+id,name='zperfJob_'+Date.now()+'_'+(++seq);
+  const timer=setTimeout(()=>{delete window[name];reject(new Error('WebUI timeout; refresh to check saved report'));},12000);
+  window[name]=(errno,stdout,stderr)=>{clearTimeout(timer);delete window[name];if(Number(errno)!==0){reject(new Error(String(stderr||stdout||'EXIT='+errno)));return;}resolve(String(stdout||''));};
+  try{ksu.exec('cd '+dir+' && sha256sum -c integrity.sha256 >/dev/null && sh '+dir+'/capture-job.sh '+action,'{}',name);}catch(e){clearTimeout(timer);delete window[name];reject(e);}
  });
 }
 function stableValues(text){
@@ -38,19 +37,48 @@ function compareReports(a,b){
  const caution=[aa,bb].some(x=>x.get('sample.mode_binding')==='changed_during_capture')?'[WARN] Режим или привязка изменились во время сбора.\n':'';
  return '=== Сравнение A → B ===\n'+caution+'Изменилось: '+changes.length+' | Совпало: '+same+' | Недоступно: '+unknown+'\n'+(changes.join('\n')||'Нет измеренных различий')+'\n\nОтпечаток привязки не является именем выбранного профиля.\n=== СНИМОК A ===\n'+a+'\n=== СНИМОК B ===\n'+b;
 }
-async function capture(delayed){
- if(running)return;running=true;start.disabled=true;delay.disabled=true;compare.disabled=true;copy.disabled=true;report.value='';
- status.textContent=delayed?'Сбор через 12 секунд. Вернитесь в игру, затем в модуль.':'Сбор данных…';
+function controls(){
+ start.disabled=running||busy;delay.disabled=start.disabled;clearButton.disabled=running||busy;
+ refreshButton.disabled=busy;compare.disabled=!(previous&&last)||running||busy;copy.disabled=!report.value;
+}
+function pollSoon(){
+ if(pollTimer!==null)clearTimeout(pollTimer);
+ if(running&&!document.hidden)pollTimer=setTimeout(()=>{pollTimer=null;refresh();},2000);
+}
+async function refresh(){
+ if(busy)return;busy=true;controls();
  try{
-  const r=await runDiagnostic(delayed);report.value=String(r.stdout||'')+(r.stderr?'\n--- stderr ---\n'+r.stderr:'')+'\nEXIT='+r.errno;
-  if(Number(r.errno)===0){previous=last;last=report.value;status.textContent=previous?'Снимок B готов. Можно сравнить A/B.':'Снимок A готов. Сделайте второй снимок.';}
-  else status.textContent='Завершено с ошибкой';
- }catch(e){report.value='[ERROR] '+e.message;status.textContent='Ошибка запуска';}
- finally{running=false;start.disabled=false;delay.disabled=false;copy.disabled=!report.value;compare.disabled=!(previous&&last);}
+  let state=(await bridge('status')).trim();
+  running=state==='RUNNING'||state==='PENDING';
+  if(running){status.textContent='Сбор запущен отдельно. Вернись в игру; отчёт сохранится.';return;}
+  if(state==='EMPTY'){previous=null;last=null;report.value='';status.textContent='Готово к запуску';}
+  else if(state==='READY_A'||state==='READY_AB'){
+   last=await bridge('current');previous=state==='READY_AB'?await bridge('previous'):null;
+   report.value=last;status.textContent=previous?'Снимок B готов. Можно сравнить A/B.':'Снимок A готов.';
+  }else if(state==='ERROR'){report.value=await bridge('error');status.textContent='Сбор завершился с ошибкой';}
+  else if(state==='STALE'){status.textContent='Задание прервано. Нажми «Очистить» и повтори.';}
+  else throw new Error('Unknown state '+state);
+ }catch(e){status.textContent='[ERROR] '+e.message;}
+ finally{busy=false;controls();pollSoon();}
+}
+async function capture(delayed){
+ if(running||busy)return;
+ busy=true;controls();
+ try{
+  const result=(await bridge('start '+(delayed?'12':'0'))).trim();
+  running=['STARTED','PENDING','RUNNING'].includes(result);
+  if(running){status.textContent=delayed?'Сбор через 12 секунд. Можно выйти из WebUI.':'Сбор запущен.';}
+ }catch(e){status.textContent='[ERROR] '+e.message;}
+ finally{busy=false;controls();if(running)pollSoon();else await refresh();}
 }
 start.addEventListener('click',()=>capture(false));
 delay.addEventListener('click',()=>capture(true));
+refreshButton.addEventListener('click',refresh);
+clearButton.addEventListener('click',async()=>{if(running||busy)return;busy=true;controls();try{await bridge('clear');previous=null;last=null;report.value='';}catch(e){status.textContent='[ERROR] '+e.message;}finally{busy=false;await refresh();}});
 compare.addEventListener('click',()=>{if(previous&&last){report.value=compareReports(previous,last);status.textContent='Сравнение A/B готово';copy.disabled=false;}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+window.addEventListener('focus',()=>refresh());
+refresh();
 copy.addEventListener('click',async()=>{
  if(!report.value)return;
  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(report.value);status.textContent='Отчёт скопирован';return;}}catch(_){}

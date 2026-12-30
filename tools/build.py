@@ -5,7 +5,7 @@ def build():
  data=json.loads((ROOT/'profiles/compatibility.json').read_text(encoding='utf-8'))
  rows=data['pairs']
  registry=''.join('\t'.join([r['model'],r['build'],r['apk'],r['cube'],'native-flag-only'])+'\n' for r in rows)
- out=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha8-OFFLINE.zip'
+ out=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha9-OFFLINE.zip'
  out.parent.mkdir(exist_ok=True)
  def entry(z,name,data):
   info=zipfile.ZipInfo(name,date_time=(2026,1,1,0,0,0));info.create_system=3
