@@ -5,14 +5,14 @@ def build():
  data=json.loads((ROOT/'profiles/compatibility.json').read_text(encoding='utf-8'))
  rows=data['pairs']
  registry=''.join('\t'.join([r['model'],r['build'],r['apk'],r['cube'],'native-flag-only'])+'\n' for r in rows)
- out=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha4-OFFLINE.zip'
+ out=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha5-OFFLINE.zip'
  out.parent.mkdir(exist_ok=True)
  def entry(z,name,data):
   info=zipfile.ZipInfo(name,date_time=(2026,1,1,0,0,0));info.create_system=3
   info.external_attr=(0o100755 if name.endswith('.sh') else 0o100644)<<16
   info.compress_type=zipfile.ZIP_DEFLATED
   z.writestr(info,data)
- payload={p.name:p.read_bytes() for p in sorted((ROOT/'module').iterdir())}
+ payload={p.relative_to(ROOT/'module').as_posix():p.read_bytes() for p in sorted((ROOT/'module').rglob('*')) if p.is_file()}
  payload['compatibility.tsv']=registry.encode('utf-8')
  payload['native-schema.json']=(ROOT/'profiles/native-schema.json').read_bytes()
  manifest=''.join(hashlib.sha256(content).hexdigest()+'  '+name+'\n' for name,content in sorted(payload.items()) if name!='customize.sh')
