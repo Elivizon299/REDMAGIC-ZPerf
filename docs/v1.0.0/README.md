@@ -61,8 +61,8 @@ REDMAGIC ZPerf — экспериментальный проект для уст
 
 ## Статус релиза
 
-Локальный архив `REDMAGIC-ZPerf-v1.0.0.zip` проверен чтением через SSH: 17 243 байта, 14 файлов, SHA-256 `f920e783f8117f78a76b308c4ae02b26bd23b5644c15a0cffc7d62957cfa70ce`. Внутри `module.prop` по-прежнему указан `version=0.10-alpha9`, `versionCode=18`. Это расхождение имени и метаданных нужно устранить перед выпуском; изменение архива потребует нового SHA-256. Проверка контрольной суммы подтверждает идентичность файла, но не безопасность кода. Публикация, активное автоматическое обновление и распространение архива не выполнены этим проектным черновиком.
+Локальный архив `REDMAGIC-ZPerf-v1.0.0.zip` проверен чтением через SSH: 17 257 байта, 14 файлов, SHA-256 `e680015b11cec5747959618ab9bb9d8d4f570ede08730b388bf07ee3b0c252d2`. Внутренний `module.prop` подтверждён: `version=1.0.0`, `versionCode=100`. Проверка CRC всех записей пройдена. Проверка контрольной суммы подтверждает идентичность файла, но не безопасность кода. Публикация, активное автоматическое обновление и распространение архива не выполнены этим проектным черновиком.
 
 ### English summary
 
-Experimental REDMAGIC Game Space compatibility project. The owner reports hardware validation on REDMAGIC 11 Pro (SM8850, KernelSU Next, SELinux Enforcing). REDMAGIC 10/12, Magisk and APatch remain unverified. Displayed hardware maxima are not a guarantee of sustained or safe operating frequencies. The separately built ZIP checksum is independently confirmed, but its code is not audited and its internal version is still alpha9; the repository's offline tools have a separate test record.
+Experimental REDMAGIC Game Space compatibility project. The owner reports hardware validation on REDMAGIC 11 Pro (SM8850, KernelSU Next, SELinux Enforcing). REDMAGIC 10/12, Magisk and APatch remain unverified. Displayed hardware maxima are not a guarantee of sustained or safe operating frequencies. The separately built ZIP checksum, CRC and internal version 1.0.0 are independently confirmed; its code is not audited; the repository's offline tools have a separate test record.
