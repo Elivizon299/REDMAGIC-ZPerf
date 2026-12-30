@@ -29,3 +29,5 @@ set_perm "$MODPATH/frequency-table.sh" 0 0 0755 || abort "Frequency collector pe
 set_perm "$MODPATH/service.sh" 0 0 0755 || abort "Service permission failed"
 
 set_perm "$MODPATH/action.sh" 0 0 0755 || abort "Action permission failed"
+
+set_perm "$MODPATH/full-diagnostics.sh" 0 0 0755 || abort "Full diagnostics permission failed"
