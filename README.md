@@ -2,11 +2,17 @@
 
 Независимый проект для включения и адаптации штатного режима **Custom** в Game Space на REDMAGIC 11 Pro (NX809J) и 11S Pro (NX809S).
 
+## 0.10-alpha8 (offline compatibility update)
+
+OTA audit round 3 reached its time budget (49 completed nodes, 1 incomplete extraction); no additional network batch was started. Reconciled 58 static component pairs, 57 complete exact model/build/hash pairs. 19 unique GameAssist APKs, 9 CubeServer JARs, 58 verified APK signatures, 15 native groups in every row, and 55 explicit UI selector constant rows (Custom=4, Diablo=5). New exact pairs: NX809J REDMAGICOS11.0.8_EA and REDMAGICOS11.0.9_GB. NX809J 11.0.7_GB component hashes were checked but the exact build property is missing; excluded from runtime allowlist.
+
+Alpha7 full diagnostics on NX809J 11.5.9_GB: confirmed ERRORS=0, WARNINGS=0, EXIT=0 and native CPU/GPU frequency tables. A/B delayed capture remains under live test. Alpha8 is a static registry-only update; it neither changes Game Space sliders nor installs anything. Native UI integration and physical application are outstanding. No release, public visibility, or updateJson until the release gate is satisfied.
+
 ## Цель
 
 Один модуль и единая структура профиля для совместимых прошивок REDMAGIC OS 11. Вместо одинаковых жёстко заданных частот использовать параметры и ограничения конкретного устройства, обработанные штатным CubeServer.
 
-## Текущий этап
+## 0.10-alpha7 (previous audit checkpoint)
 
 **Разработка 0.10-alpha7. Диагностика alpha5 проверена на NX809J; alpha6 расширяет фактический readback, рабочий универсальный релиз пока не подтверждён.**
 

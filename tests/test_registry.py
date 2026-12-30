@@ -24,8 +24,8 @@ class Registry(unittest.TestCase):
   r=self.rows[0];self.assertEqual(self.lookup(r['model'],r['build'].replace('REDMAGICOS','REDMAGICOS '),r['apk'],r['cube'])[0],0)
  def test_schema(self):
   self.assertEqual(len(self.schema['groups']),15)
-  self.assertEqual(len(self.rows),55)
-  self.assertEqual(len({(r['model'],r['build'],r['apk'],r['cube']) for r in self.rows}),55)
+  self.assertEqual(len(self.rows),57)
+  self.assertEqual(len({(r['model'],r['build'],r['apk'],r['cube']) for r in self.rows}),57)
  def test_syntax(self):
   for f in ('module/compatibility.sh','module/customize.sh','module/diagnostics.sh','module/frequency-table.sh','module/service.sh','module/action.sh'):
    subprocess.run([BASH,'-n',f],cwd=ROOT,check=True)
@@ -69,7 +69,7 @@ MODPATH="$1"
    self.assertIn('gpu.max_pwrlevel=unavailable',proc.stdout)
    self.assertEqual(before,{str(p):p.read_bytes() for p in fake.rglob('*') if p.is_file()})
  def test_zip(self):
-  z=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha7-OFFLINE.zip'
+  z=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha8-OFFLINE.zip'
   with zipfile.ZipFile(z) as f:
-   self.assertIsNone(f.testzip());self.assertNotIn('system.prop',f.namelist()); self.assertEqual(len(f.read('compatibility.tsv').splitlines()),55)
+   self.assertIsNone(f.testzip());self.assertNotIn('system.prop',f.namelist()); self.assertEqual(len(f.read('compatibility.tsv').splitlines()),57)
 if __name__=='__main__':unittest.main(verbosity=2)

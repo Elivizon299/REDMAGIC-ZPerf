@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "evidence": "static-only; 56 audited pairs, 55 complete build identifiers; excludes incomplete row",
+  "evidence": "static-only; 58 audited pairs, 57 complete build identifiers; excludes incomplete row",
   "pairs": [
     {
       "model": "NX809J",
@@ -441,6 +441,22 @@
       "cube": "c4813cc38dc0e590cf9658644ada02c94a6b4d77633f96af9794e9a6e26cb697",
       "selector": "unconfirmed",
       "source": "J-GB-11.5.9-live-saved"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.8_EA",
+      "apk": "e41ae8dbe624b7cd00be657f150e81f480f2dab9b2774efd2f92ea580a6fd446",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-EA-11.0.8_EA"
+    },
+    {
+      "model": "NX809J",
+      "build": "REDMAGICOS11.0.9_GB",
+      "apk": "58a84f0038f177f799044fd7ad188b626bc22cd0a66cdf34984275f7be484cfd",
+      "cube": "12fcd9f4ef6eb07ef25f84508d4c2ce0fb2b2640dcef147cbfccbc28927ca61a",
+      "selector": "explicit-4-5",
+      "source": "DELTA-NX809J-GB-11.0.9_GB"
     }
   ],
   "partial": [

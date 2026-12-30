@@ -1,6 +1,6 @@
 id=redmagic_zperf_custommode_boot
 name=REDMAGIC ZPerf Universal
-version=0.10-alpha7
-versionCode=16
+version=0.10-alpha8
+versionCode=17
 author=Valera
 description=Adaptive native Custom and device frequency table candidate; no selector writes, RRO, sysfs or thermal changes. Hardware validation pending.
