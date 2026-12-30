@@ -4,8 +4,9 @@ MODDIR=${0%/*}
 ROOT="${1:-/sys}"
 CPUSET="${2:-/dev/cpuset}"
 PROC="${3:-/proc}"
+PROFILE_DIR="${4:-/data/system/cubeusercfg}"
 export LC_ALL=C
-printf '%s\n' '=== ZPerf full diagnostic / v1 ==='
+printf '%s\n' '=== ZPerf full diagnostic / v2 ==='
 # Must not run auxiliary code if package verification fails.
 check="$MODDIR/action.sh"
 [ ! -f "$MODDIR/check-action.sh" ] || check="$MODDIR/check-action.sh"
@@ -23,7 +24,7 @@ emit() {
     v=$(head -c 256 "$f" 2>/dev/null) || v=''
     # Only numeric values, CPU masks, known governor names, never arbitrary file text.
     case "$v" in
-      performance|powersave|schedutil|userspace|ondemand|conservative|simple_ondemand|msm-adreno-tz|bw_hwmon|mem_latency) ;;
+      walt|performance|powersave|schedutil|userspace|ondemand|conservative|simple_ondemand|msm-adreno-tz|bw_hwmon|mem_latency) ;;
       ''|*[!0-9_,.\ -]*) v=unavailable;;
     esac
     printf '%s=%s\n' "$key" "$v"
@@ -39,17 +40,22 @@ for d in "$ROOT"/devices/system/cpu/cpufreq/policy*; do
     emit "cpu.$p.$n" "$d/$n"
   done
   for n in hispeed_freq hispeed_load up_rate_limit_us down_rate_limit_us; do
-    emit "cpu.$p.schedutil.$n" "$d/schedutil/$n"
+    if [ -d "$d/schedutil" ]; then emit "cpu.$p.schedutil.$n" "$d/schedutil/$n"; fi
   done
+  if [ -d "$d/walt" ]; then
+    for n in pl hispeed_freq hispeed_load up_rate_limit_us down_rate_limit_us; do emit "cpu.$p.walt.$n" "$d/walt/$n"; done
+  fi
+  core="$ROOT/devices/system/cpu/cpu${p#policy}/core_ctl"
+  for n in min_cpus max_cpus; do emit "cpu.$p.core_ctl.$n" "$core/$n"; done
 done
 g="$ROOT/class/kgsl/kgsl-3d0"
-for n in gpuclk min_pwrlevel max_pwrlevel idle_timer; do emit "gpu.$n" "$g/$n"; done
+for n in gpuclk min_pwrlevel max_pwrlevel idle_timer min_clock_mhz max_clock_mhz max_gpuclk; do emit "gpu.$n" "$g/$n"; done
 for n in cur_freq min_freq max_freq governor; do emit "gpu.devfreq.$n" "$g/devfreq/$n"; done
 for group in top-app foreground background system-background; do
   emit "cpuset.$group.cpus" "$CPUSET/$group/cpus"
 done
 emit cpu.online "$ROOT/devices/system/cpu/online"
-printf '\\n%s\\n' '=== Scheduler and storage readback (where exposed) ==='
+printf '\n%s\n' '=== Scheduler and storage readback (where exposed) ==='
 for n in sched_boost sched_upmigrate sched_downmigrate sched_group_upmigrate sched_group_downmigrate sched_min_task_util_for_boost sched_min_task_util_for_colocation sched_many_wakeup_threshold sched_util_clamp_min sched_util_clamp_max; do
   emit "scheduler.$n" "$PROC/sys/kernel/$n"
 done
@@ -63,7 +69,44 @@ for d in "$ROOT"/class/devfreq/*; do
       for key in available_frequencies cur_freq min_freq max_freq; do emit "bus.$n.$key" "$d/$key"; done;;
   esac
 done
+printf '\n%s\n' '=== Native bus_dcvs / UFS effective readback ==='
+bus_count=0
+for domain in LLCC DDR L3; do
+  for d in "$ROOT/devices/system/cpu/bus_dcvs/$domain"/*; do
+    [ -d "$d" ] || continue
+    n=${d##*/}
+    case "$n" in *[!A-Za-z0-9_.:,-]*) continue;; esac
+    case "$n" in *bwmon*|*memlat*) ;; *) continue;; esac
+    bus_count=$((bus_count+1))
+    for key in min_freq max_freq io_percent ipm_ceil; do
+      [ -r "$d/$key" ] && emit "bus.$domain.$n.$key" "$d/$key"
+    done
+  done
+done
+[ "$bus_count" -gt 0 ] || printf '%s\n' '[INFO] No recognized bus_dcvs readback nodes'
+for d in "$ROOT"/class/devfreq/*ufshc; do
+  [ -d "$d" ] || continue
+  n=${d##*/}
+  case "$n" in *[!A-Za-z0-9_.:-]*) continue;; esac
+  for key in available_frequencies min_freq max_freq cur_freq; do emit "storage.$n.$key" "$d/$key"; done
+done
 printf '\n%s\n' '=== Saved native Custom profile ==='
+# File metadata only. Never read, copy or decrypt protected profile files.
+count=0
+if [ -d "$PROFILE_DIR" ]; then
+  for p in "$PROFILE_DIR"/gp_user*; do
+    [ -f "$p" ] && [ ! -L "$p" ] || continue
+    n=${p##*/}; id=${n#gp_user}
+    case "$id" in ''|*[!0-9]*) continue;; esac
+    [ "$count" -lt 32 ] || break
+    size=$(stat -c %s "$p" 2>/dev/null) || size=unavailable
+    case "$size" in ''|*[!0-9]*) size=unavailable;; esac
+    printf 'stored_profile.id=%s bytes=%s\n' "$id" "$size"
+    count=$((count+1))
+  done
+  printf 'stored_profile.count_visible=%s\n' "$count"
+else printf '%s\n' 'stored_profile.metadata=unavailable'; fi
+printf '%s\n' '[INFO] Profile file IDs are not proof of which profile is selected.'
 printf '%s\n' '[WARN] PROFILE_VALUES_UNAVAILABLE: native getter has not been validated for this caller; effective limits above are not the saved slider values.'
 printf '\n%s\n' '=== Service logs (last 150 entries, exact tags only; messages omitted for privacy) ==='
 # Exact tag whitelist, no app/user identifiers or arbitrary log message contents.
@@ -82,7 +125,7 @@ if command -v logcat >/dev/null 2>&1; then
         else if(msg~/freq|clock/)event="frequency";
         else if(msg~/thermal|temperature/)event="thermal";
         counts[level " " tag " " event]++;
-        printf "EVENT %03d %s %s %s\\n", ++seq, level, tag, event;
+        printf "EVENT %03d %s %s %s\n", ++seq, level, tag, event;
       } END {for(k in counts){print "SUMMARY " k " count=" counts[k];n++}if(!n)print "NO_MATCHING_EVENTS (not proof of no errors)"}'
   else printf '%s\n' '[WARN] LOGCAT_UNAVAILABLE'; fi
 else printf '%s\n' '[WARN] LOGCAT_UNAVAILABLE'; fi
