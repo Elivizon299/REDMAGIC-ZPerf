@@ -27,12 +27,12 @@ class Registry(unittest.TestCase):
   self.assertEqual(len(self.rows),55)
   self.assertEqual(len({(r['model'],r['build'],r['apk'],r['cube']) for r in self.rows}),55)
  def test_syntax(self):
-  for f in ('module/compatibility.sh','module/customize.sh','module/diagnostics.sh'):
+  for f in ('module/compatibility.sh','module/customize.sh','module/diagnostics.sh','module/frequency-table.sh','module/service.sh','module/action.sh'):
    subprocess.run([BASH,'-n',f],cwd=ROOT,check=True)
  def install_fixture(self,row,model=None,build=None,cube=None,apk=None,split=False):
   with tempfile.TemporaryDirectory(dir=ROOT/'tests') as d:
    fixture=Path(d)
-   for name in ('compatibility.sh','customize.sh'):shutil.copyfile(ROOT/'module'/name,fixture/name)
+   for name in ('compatibility.sh','customize.sh','frequency-table.sh','service.sh','action.sh'):shutil.copyfile(ROOT/'module'/name,fixture/name)
    shutil.copyfile(self.registry,fixture/'compatibility.tsv')
    env=dict(os.environ,MOCK_MODEL=model or row['model'],MOCK_BUILD=build or row['build'],MOCK_GA=apk or row['apk'],MOCK_CUBE=cube or row['cube'],MOCK_SPLIT='1' if split else '0')
    # Exercise the actual installer entrypoint with fake Android commands only.
@@ -69,7 +69,7 @@ MODPATH="$1"
    self.assertIn('gpu.max_pwrlevel=unavailable',proc.stdout)
    self.assertEqual(before,{str(p):p.read_bytes() for p in fake.rglob('*') if p.is_file()})
  def test_zip(self):
-  z=next((ROOT/'dist').glob('*.zip'))
+  z=ROOT/'dist'/'REDMAGIC-ZPerf-Universal-v0.10-alpha3-OFFLINE.zip'
   with zipfile.ZipFile(z) as f:
    self.assertIsNone(f.testzip());self.assertNotIn('system.prop',f.namelist()); self.assertEqual(len(f.read('compatibility.tsv').splitlines()),55)
 if __name__=='__main__':unittest.main(verbosity=2)
