@@ -1,0 +1,6 @@
+id=redmagic_zperf_offline_template
+name=REDMAGIC ZPerf Offline Template
+version=0.1-template
+versionCode=1
+author=ZPerf
+description=Read-only template; no native slider, clock, cooling or boot changes.
