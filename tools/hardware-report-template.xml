@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zperf-hardware-report schema="zperf.hardware-report.v1">
+  <note>Read-only capability report; not a system configuration.</note>
+</zperf-hardware-report>
