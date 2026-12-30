@@ -1,21 +1,19 @@
-REDMAGIC ZPerf Universal 0.10-alpha4 вЂ” OFFLINE CANDIDATE, NOT HARDWARE VERIFIED.
-Exact build and active GameAssist / CubeServer match is used for native flag activation.
-Unknown pairs install inactive rather than fail. No RRO or selector correction, no
-direct profile/sysfs/thermal/clock writes. Parameters remain native to the device.
-NX809S hardware support is pending independent verification. Existing working ZPerf
-versions may include a selector correction or layout overlay absent from this alpha;
-do not replace a working module until acceptance. Disable/remove ZPerf before OTA
-or ROM changes; installation-time activation is not a post-OTA compatibility check.
-Select normal performance mode before install/remove; manually Soft restart.
+REDMAGIC ZPerf Universal v1.0.0 (versionCode 100)
 
-On boot a one-shot read-only collector saves frequency-table.tsv inside the module.
-CPU steps come from each CPUFreq policy scaling_available_frequencies, kHz.
-GPU steps come from KGSL/devfreq reported Hz; dynamic limits are separate.
-Missing or inconsistent table = native fallback, never guessed values.
-The collected table is a slider input model; stock GameAssist UI is not modified yet.
+Experimental third-party Game Space compatibility project.
+Owner-reported hardware test: REDMAGIC 11 Pro / NX809J, SM8850,
+KernelSU Next, SELinux Enforcing.
+REDMAGIC 10/12, Magisk and APatch: no live compatibility tests reported.
 
-Action button runs readable PASS/WARN/ERROR validation for package hashes, syntax,
-active component compatibility, native flag and live CPU/GPU frequency tables.
-Action only reports. It never changes settings, selects mode, restarts or writes sysfs.
+Reported displayed upper steps on RM11 Pro: Gold 3628 MHz,
+Prime 4396 MHz, GPU 1200 MHz. Displayed values are not proof of
+effective frequency limits or sustained operating clocks.
+No direct thermal, fan or pump changes are reported by the owner;
+indirect cooling effects and rollback remain independently unverified.
 
-Installed integrity manifest excludes customize.sh: KernelSU removes the install hook. Runtime files remain mandatory; full ZIP checksum covers all files.
+The standalone Alpha12 diagnostic package and offline tools are separate
+from this experimental module. Their tests do not certify v1.0.0.
+
+If instability or cooling problems occur, stop the experiment and
+disable/remove the module using the root manager. Verify recovery before
+continuing. Do not disable thermal protections.
